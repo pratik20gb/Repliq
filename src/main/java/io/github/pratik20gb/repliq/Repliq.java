@@ -5,6 +5,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.stream.Stream;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Repliq {
 
@@ -26,17 +30,30 @@ public class Repliq {
            System.exit(1);
            return;
        }
-        System.out.println("valid directory" + directory.toAbsolutePath());
-       try(Stream<Path> paths = Files.walk(directory)){
-           paths.forEach(path->{
-               System.out.println(path);
-           });
 
+       System.out.println("valid directory" + directory.toAbsolutePath());
+
+       Map<Long,List<Path>> fileBySize = new HashMap<>();
+
+
+       try(Stream<Path> paths = Files.walk(directory)){
+           paths.filter(path->Files.isRegularFile(path))
+                   .forEach(path->{
+                       try{
+                       long size = Files.size(path);
+                       fileBySize.computeIfAbsent(size,k->new ArrayList<>()).add(path);
+                       }catch(IOException e){
+                           System.err.println("Cannot read size: " + path);
+                       }
+                   });
        }catch (IOException e){
            System.err.println("Cannot scan directory: " + e.getMessage());
            System.exit(1);
        }
-
+       fileBySize.entrySet().removeIf(
+               entry->entry.getValue().size()<2
+       );
+        System.out.println(fileBySize);
 
     }
 }
