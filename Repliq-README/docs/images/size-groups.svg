@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img"><title>Which files are worth comparing?</title>
+<rect x="0" y="0" width="1000" height="340" rx="18" fill="#101826"/>
+<text x="36" y="52" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#f3f5ff">Which files are worth comparing?</text>
+<text x="806" y="49" font-family="Consolas, monospace" font-weight="700" font-size="17" fill="#65e2bc">REPLIQ  /  01</text>
+<rect x="36" y="86" width="385" height="62" rx="12" fill="#1e2c40"/>
+<path d="M58 103 h14 l8 8 v20 h-22 z M72 103 v8 h8" fill="none" stroke="#b4c1d5" stroke-width="2"/>
+<text x="96" y="124" font-family="Consolas, monospace" font-weight="400" font-size="19" fill="#f3f5ff">hello.txt</text>
+<text x="347" y="124" font-family="Consolas, monospace" font-weight="400" font-size="18" fill="#b4c1d5">12 B</text>
+<rect x="36" y="165" width="385" height="62" rx="12" fill="#1e2c40"/>
+<path d="M58 182 h14 l8 8 v20 h-22 z M72 182 v8 h8" fill="none" stroke="#b4c1d5" stroke-width="2"/>
+<text x="96" y="203" font-family="Consolas, monospace" font-weight="400" font-size="19" fill="#f3f5ff">photos/copy.txt</text>
+<text x="347" y="203" font-family="Consolas, monospace" font-weight="400" font-size="18" fill="#b4c1d5">12 B</text>
+<rect x="36" y="244" width="385" height="62" rx="12" fill="#1e2c40"/>
+<path d="M58 261 h14 l8 8 v20 h-22 z M72 261 v8 h8" fill="none" stroke="#b4c1d5" stroke-width="2"/>
+<text x="96" y="282" font-family="Consolas, monospace" font-weight="400" font-size="19" fill="#f3f5ff">world.txt</text>
+<text x="347" y="282" font-family="Consolas, monospace" font-weight="400" font-size="18" fill="#b4c1d5">5 B</text>
+<path d="M421 117 H490 V196 H421 M490 156 H566 M421 275 H566" stroke="#738ba8" fill="none" stroke-width="2"/>
+<circle cx="490" cy="156" r="5" fill="#65e2bc"/><path d="M558 150 l10 6 -10 6" fill="#65e2bc"/>
+<circle cx="490" cy="275" r="5" fill="#ffca83"/><path d="M558 269 l10 6 -10 6" fill="#ffca83"/>
+<rect x="578" y="86" width="386" height="141" rx="12" fill="#153b38"/>
+<text x="604" y="127" font-family="Consolas, monospace" font-weight="700" font-size="18" fill="#65e2bc">12 BYTES   /   2 FILES</text>
+<text x="604" y="169" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#f3f5ff">Keep both paths</text>
+<text x="604" y="201" font-family="Arial, sans-serif" font-weight="400" font-size="19" fill="#b4c1d5">Content still needs verification.</text>
+<rect x="578" y="244" width="386" height="62" rx="12" fill="#352d29"/>
+<text x="604" y="282" font-family="Consolas, monospace" font-weight="700" font-size="18" fill="#ffca83">5 BYTES</text>
+<text x="726" y="282" font-family="Arial, sans-serif" font-weight="400" font-size="20" fill="#f3f5ff">Skip unique size</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img"><title>One scan, three different call counts</title>
+<rect x="0" y="0" width="1000" height="340" rx="18" fill="#101826"/>
+<text x="36" y="52" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#f3f5ff">One scan, three different call counts</text>
+<text x="806" y="49" font-family="Consolas, monospace" font-weight="700" font-size="17" fill="#65e2bc">REPLIQ  /  02</text>
+<rect x="36" y="85" width="300" height="220" rx="12" fill="#1d2a3e"/>
+<text x="56" y="125" font-family="Consolas, monospace" font-weight="400" font-size="19" fill="#f3f5ff">Predicate.test()</text>
+<rect x="57" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="109" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="161" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="213" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="265" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<text x="56" y="206" font-family="Arial, sans-serif" font-weight="700" font-size="31" fill="#65e2bc">5 calls</text>
+<text x="56" y="248" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#f3f5ff">Check each path</text>
+<text x="56" y="279" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#b4c1d5">2 folders + 3 files</text>
+<rect x="350" y="85" width="300" height="220" rx="12" fill="#1d2a3e"/>
+<text x="370" y="125" font-family="Consolas, monospace" font-weight="400" font-size="19" fill="#f3f5ff">Consumer.accept()</text>
+<rect x="371" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="423" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="475" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="527" y="148" width="46" height="9" rx="4" fill="#394862"/>
+<rect x="579" y="148" width="46" height="9" rx="4" fill="#394862"/>
+<text x="370" y="206" font-family="Arial, sans-serif" font-weight="700" font-size="31" fill="#65e2bc">3 calls</text>
+<text x="370" y="248" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#f3f5ff">Process each file</text>
+<text x="370" y="279" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#b4c1d5">3 readable files</text>
+<rect x="664" y="85" width="300" height="220" rx="12" fill="#1d2a3e"/>
+<text x="684" y="125" font-family="Consolas, monospace" font-weight="400" font-size="19" fill="#f3f5ff">Function.apply()</text>
+<rect x="685" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="737" y="148" width="46" height="9" rx="4" fill="#65e2bc"/>
+<rect x="789" y="148" width="46" height="9" rx="4" fill="#394862"/>
+<rect x="841" y="148" width="46" height="9" rx="4" fill="#394862"/>
+<rect x="893" y="148" width="46" height="9" rx="4" fill="#394862"/>
+<text x="684" y="206" font-family="Arial, sans-serif" font-weight="700" font-size="31" fill="#65e2bc">2 calls</text>
+<text x="684" y="248" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#f3f5ff">Create a new list</text>
+<text x="684" y="279" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#b4c1d5">2 sizes (12 B and 5 B)</text>
+</svg>
