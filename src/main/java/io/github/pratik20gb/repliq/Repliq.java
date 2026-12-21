@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.security.NoSuchAlgorithmException;
 import java.util.stream.Stream;
 import java.util.Map;
 import java.util.HashMap;
@@ -53,7 +54,27 @@ public class Repliq {
        fileBySize.entrySet().removeIf(
                entry->entry.getValue().size()<2
        );
-        System.out.println(fileBySize);
+
+       Map<String,List<Path>> filesByHash = new HashMap<>();
+       for(List<Path> group:fileBySize.values()){
+           for(Path file:group){
+               try {
+                   String hash = FileHasher.calculateHash(file);
+                   filesByHash.computeIfAbsent(hash,k->new ArrayList<>())
+                           .add(file);
+               }catch(IOException e){
+                   System.err.println("Cannot hash file: " + file);
+               }catch (NoSuchAlgorithmException e){
+                   System.err.println("SHA-256 unavailable.");
+                   System.exit(1);
+               }
+           }
+       }
+       filesByHash.entrySet().removeIf(
+               entry->entry.getValue().size()<2
+       );
+        System.out.printf(filesByHash.toString());
+
 
     }
 }
