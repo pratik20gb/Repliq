@@ -61,7 +61,7 @@ public class Repliq {
         // Returns List<List<Path>> — Byte-by-byte verified duplicate groups
         // Example: [[A.txt, C.txt], [D.txt, E.txt]]
         List<List<Path>> duplicateGroups = FileVerifier.findDuplicated(filesByHash);
-        System.out.println("Duplicate groups:" +  duplicateGroups);
+//        System.out.println("Duplicate groups:" +  duplicateGroups);
         ScanReport.print(duplicateGroups);
 
 
