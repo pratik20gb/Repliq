@@ -6,7 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
+import java.util.*;
 
 public class FileHasher {
     public static MessageDigest createDigest() throws NoSuchAlgorithmException {
@@ -26,5 +26,24 @@ public class FileHasher {
 
         String hexHash =HexFormat.of().formatHex(hash);
         return hexHash;
+    }
+    public static Map<String , List<Path>> groupByHash(
+            Map<Long,List<Path>> fileBySize
+    )throws NoSuchAlgorithmException{
+        Map<String , List<Path>> filesByHash = new HashMap<>();
+        for(List<Path> group:fileBySize.values()){
+            for(Path file:group){
+                try{
+                    String hash = calculateHash(file);
+                    filesByHash.computeIfAbsent(hash,k->new ArrayList<>()).add(file);
+                }catch (IOException e){
+                    System.err.println("Cannot hash file: "+ file);
+                }
+            }
+        }
+        filesByHash.entrySet().removeIf(
+                entry->entry.getValue().size()<2
+        );
+        return filesByHash;
     }
 }

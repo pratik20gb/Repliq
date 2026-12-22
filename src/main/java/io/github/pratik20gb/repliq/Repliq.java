@@ -5,7 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.NoSuchAlgorithmException;
-import java.util.stream.Stream;
+import java.io.UncheckedIOException;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
@@ -32,74 +32,36 @@ public class Repliq {
             return;
         }
 
-//        System.out.println("valid directory" + directory.toAbsolutePath());
+//        System.out.println("valid directory" + directory.toAbsolutePath())
 
-        Map<Long, List<Path>> fileBySize = new HashMap<>();
+        //FileScanner -> // Returns Map<Long, List<Path>> — Files grouped by size in bytes
+        // Example: {5=[A.txt, B.txt, C.txt], 4=[D.txt, E.txt]}
+        Map<Long,List<Path>> fileBySize;
+        try {
+            fileBySize = FileScanner.scan(directory);
 
-
-        try (Stream<Path> paths = Files.walk(directory)) {
-            paths.filter(path -> Files.isRegularFile(path))
-                    .forEach(path -> {
-                        try {
-                            long size = Files.size(path);
-                            fileBySize.computeIfAbsent(size, k -> new ArrayList<>()).add(path);
-                        } catch (IOException e) {
-                            System.err.println("Cannot read size: " + path);
-                        }
-                    });
-        } catch (IOException e) {
-            System.err.println("Cannot scan directory: " + e.getMessage());
+        }catch (IOException | UncheckedIOException e){
+            System.err.println("Cannot Scan directory: "+e.getMessage());
             System.exit(1);
+            return;
         }
-        fileBySize.entrySet().removeIf(
-                entry -> entry.getValue().size() < 2
-        );
 
-        Map<String, List<Path>> filesByHash = new HashMap<>();
-        for (List<Path> group : fileBySize.values()) {
-            for (Path file : group) {
-                try {
-                    String hash = FileHasher.calculateHash(file);
-                    filesByHash.computeIfAbsent(hash, k -> new ArrayList<>())
-                            .add(file);
-                } catch (IOException e) {
-                    System.err.println("Cannot hash file: " + file);
-                } catch (NoSuchAlgorithmException e) {
-                    System.err.println("SHA-256 unavailable.");
-                    System.exit(1);
-                }
-            }
+        //hashing -> // Returns Map<String, List<Path>> — Files grouped by SHA-256 hash
+        // Example: {abc123=[A.txt, C.txt], def456=[D.txt, E.txt]}
+        Map<String,List<Path>> filesByHash;
+        try{
+            filesByHash = FileHasher.groupByHash(fileBySize);
+        }catch(NoSuchAlgorithmException e){
+            System.err.println("SHA-256 unavailable.");
+            System.exit(1);
+            return;
         }
-        filesByHash.entrySet().removeIf(
-                entry -> entry.getValue().size() < 2
-        );
-        List<List<Path>> duplicateGroups = new ArrayList<>();
-        //loop 1 outermost verification loop : picking hash group
-        for (List<Path> group : filesByHash.values()) {
-            List<Path> remaining = new ArrayList<>(group);
-            //loop 2:select reference and repeat verification
-            while (remaining.size() > 1) {
-                Path reference = remaining.remove(0);
-                List<Path> verified = new ArrayList<>();
-                verified.add(reference);
-                //loop 3 : compare individual files
-                for (int i = 0; i < remaining.size(); i++) {
-                    Path candidate = remaining.get(i);
-                    try {
-                        if (FileVerifier.areIdentical(reference, candidate)) {
-                            verified.add(candidate);
-                            remaining.remove(i);
-                            i--;
-                        }
-                    } catch (IOException e) {
-                        System.err.println("Cannot Compare: " + candidate);
-                    }
-                }
-                if (verified.size() > 1) {
-                    duplicateGroups.add(verified);
-                }
-            }
-        }
+
+
+        // Returns List<List<Path>> — Byte-by-byte verified duplicate groups
+        // Example: [[A.txt, C.txt], [D.txt, E.txt]]
+        List<List<Path>> duplicateGroups = FileVerifier.findDuplicated(filesByHash);
+
         System.out.println(duplicateGroups);
 
 
